@@ -23,6 +23,8 @@
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v={{ version }}">
 {% block head %}{% endblock %}
+{# Visitor statistics (Umami Cloud, EU region): cookieless, the IP is used for location but not stored. The dashboard is private to Reza. data-domains keeps previews and local builds from being counted. #}
+<script defer src="https://cloud.umami.is/script.js" data-website-id="85deb482-1da9-4f22-991b-546e3ee9a220" data-domains="ralibakhshi.com"></script>
 </head>
 <body class="{{ 'home' if path == '/' else 'inner' }}">
 {% include "icons.html" %}
