@@ -234,6 +234,39 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
 }
 .pub-media { font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; color: var(--muted); margin: 0.45rem 0 0; }
 
+/* Writing for Practitioners: a row of cards, newest on the left, that scrolls sideways once there are more than fit */
+.cards {
+  list-style: none; margin: 0; padding: 0 0 0.75rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 20rem; gap: 1.25rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.cards > li { scroll-snap-align: start; }
+.cards:focus-visible { outline-offset: 4px; }
+.card {
+  height: 100%; display: flex; flex-direction: column;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.card-art { display: block; }
+.card-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.card-body { padding: 0.9rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.card-when { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin: 0; }
+.body .card-title { font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; line-height: 1.28; color: var(--ink); margin: 0; }
+.card-title a { color: var(--primary); text-decoration-color: rgba(100, 145, 222, 0.55); }
+.card-sum { font-size: 0.98rem; line-height: 1.45; margin: 0; }
+.card-based { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.35; color: var(--muted); margin: auto 0 0; padding-top: 0.35rem; }
+.cards-nav { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.cards-nav[hidden] { display: none; }
+.cards-nav button {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; padding: 0;
+  border: 1px solid var(--line); background: var(--paper); color: var(--primary);
+  display: grid; place-items: center; cursor: pointer;
+}
+.cards-nav button:hover { border-color: var(--accent); }
+.cards-nav button:disabled { opacity: 0.35; cursor: default; }
+.cards-nav svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.cards-note { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin: 0.6rem 0 0; }
+
 /* Work in progress */
 .wp { margin: 0 0 1.5rem; padding-left: 1.1rem; border-left: 2px solid var(--accent); }
 .wp:last-child { margin-bottom: 0; }
@@ -323,7 +356,8 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; align-items: start; }
   .portrait { order: -1; justify-self: start; max-width: 11rem; }
-  .section { grid-template-columns: 1fr; gap: 1.25rem; }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .cards { grid-auto-columns: 82%; }
 }
 @media (max-width: 34rem) {
   body { font-size: 1.0625rem; }

@@ -34,6 +34,26 @@ journal_articles:
         year: 2023
         url: https://www.hec.edu/en/using-innovations-social-media-more-engagement-be-aware-cultural-differences
 
+# Writing for Practitioners: shown as cards on the home page, newest on the left.
+# image: base name of the files in static/img/writing (-960.webp, -640.webp, -960.jpg).
+# based_on: id of the journal article the piece draws on.
+# Card images are made with Gemini from tools/gemini-image-prompt.md.
+writing:
+  - outlet: IE Insights
+    year: 2024
+    title: One Story Doesn’t Fit All for Platforms’ Complementors
+    url: https://www.ie.edu/insights/articles/one-story-doesnt-fit-all-for-platforms-complementors/
+    summary: After Instagram added Stories, influencers posted less often, but the posts they did share drew more engagement. How large the shift was depended on the culture of their audience.
+    image: ie-insights-2024
+    based_on: jmis2022
+  - outlet: Knowledge@HEC
+    year: 2023
+    title: Using Innovations on Social Media for More Engagement? Be Aware of the Cultural Differences
+    url: https://www.hec.edu/en/using-innovations-social-media-more-engagement-be-aware-cultural-differences
+    summary: A new feature does not lift engagement everywhere. Audiences in different cultures responded to Stories differently, which platforms should weigh before a global rollout.
+    image: knowledge-hec-2023
+    based_on: jmis2022
+
 # Badge labels and colors, as specified by Reza.
 badges:
   ft50:     {label: "FT50",           bg: "#F9B050", fg: "#000000"}

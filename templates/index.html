@@ -40,6 +40,42 @@
   </div>
 </section>
 
+{% if r.writing %}
+<section class="section writing" aria-labelledby="h-writing">
+  <h2 id="h-writing">Writing for Practitioners</h2>
+  <div class="body">
+    <div class="cards-wrap">
+      <ul class="cards" tabindex="0" aria-label="Articles for practitioners, newest first">
+        {% for w in r.writing|sort(attribute='year', reverse=True) %}
+        {% set src = r.journal_articles|selectattr('id', 'equalto', w.based_on)|first %}
+        <li>
+          <article class="card">
+            <a class="card-art" href="{{ w.url }}" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/webp" srcset="/img/writing/{{ w.image }}-640.webp 640w, /img/writing/{{ w.image }}-960.webp 960w" sizes="(max-width: 52rem) 82vw, 20rem">
+                <img src="/img/writing/{{ w.image }}-960.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card-body">
+              <p class="card-when">{{ w.outlet }}, {{ w.year }}</p>
+              <h3 class="card-title"><a href="{{ w.url }}">{{ w.title }}</a></h3>
+              <p class="card-sum">{{ w.summary }}</p>
+              {% if src %}<p class="card-based">Based on <a href="{{ src.url }}">{{ src.title.split(':')[0] if ':' in src.title else src.short }}</a> ({{ src.journal_short }}, {{ src.year }})</p>{% endif %}
+            </div>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="cards-nav" hidden>
+        <button type="button" class="cards-prev" aria-label="Previous articles"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="cards-next" aria-label="Next articles"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="cards-note">Card images made with Google Gemini.</p>
+  </div>
+</section>
+{% endif %}
+
 <section class="section" aria-labelledby="h-recognition">
   <h2 id="h-recognition">Recognition</h2>
   <div class="body">
@@ -71,3 +107,4 @@
   </div>
 </section>
 {% endblock %}
+{% block scripts %}{% if r.writing %}<script src="/js/cards.js?v={{ version }}" defer></script>{% endif %}{% endblock %}
