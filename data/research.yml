@@ -88,7 +88,7 @@ in_progress:
   - id: jais-nft
     authors: [Reza Alibakhshi, Shirish C. Srivastava, Olivier Chatain]
     stage: review
-    status: First-round review
+    status: First-round major revision
     venue: Journal of the Association for Information Systems
     short: NFTs as creator monetization
     summary: >-
@@ -109,8 +109,8 @@ in_progress:
       for governing AI-mediated work.
   - id: jmis-temporal
     authors: [Reza Alibakhshi, Shirish C. Srivastava]
-    stage: preparing
-    status: Target journal
+    stage: review
+    status: First-round review
     venue: Journal of Management Information Systems
     short: Emotional variation across influencer posts
     summary: >-
