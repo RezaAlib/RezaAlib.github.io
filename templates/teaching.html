@@ -7,13 +7,11 @@
 <section class="section" aria-labelledby="h-courses">
   <h2 id="h-courses">Courses</h2>
   <div class="body">
-    {% for c in t.courses %}
-    <div class="course">
-      <h3>{{ c.title }}</h3>
-      <p>{{ c.program }}, {{ c.school }}{% if c.years %}, {{ c.years }}{% endif %}</p>
-      {% if c.note %}<p class="note">{{ c.note }}</p>{% endif %}
-    </div>
-    {% endfor %}
+    <ul class="dated">
+      {% for c in t.courses %}
+      <li><span class="when">{{ c.years }}</span><p class="what">{{ c.title }}<small>{{ c.program }}, {{ c.school }}{% if c.note %}. {{ c.note }}{% endif %}</small></p></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 

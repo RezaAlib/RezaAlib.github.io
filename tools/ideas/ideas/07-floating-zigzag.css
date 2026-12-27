@@ -1,0 +1,16 @@
+/* Idea 7: floating zigzag (floating minimalism). No bands and no boxes; sections swap sides on the way down
+   and float in wide margins; a pale Blue 10 disc sits behind each heading, echoing the round portrait. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec:not(.hero):not(.page-head) { padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.section > h2 { position: relative; isolation: isolate; font-size: 2rem; }
+.section > h2::before {
+  content: ""; position: absolute; z-index: -1; width: 5.5rem; height: 5.5rem; border-radius: 50%;
+  background: #edf5ff; left: -1.6rem; top: -1.7rem;
+}
+@media (min-width: 52.0625rem) {
+  body.idea .view .sec.section:nth-child(odd) { grid-template-columns: minmax(0, 1fr) 13rem; margin-left: 6%; }
+  body.idea .view .sec.section:nth-child(odd) > h2 { grid-column: 2; grid-row: 1; text-align: right; }
+  body.idea .view .sec.section:nth-child(odd) > h2::before { left: auto; right: -1.6rem; }
+  body.idea .view .sec.section:nth-child(odd) > .body { grid-column: 1; grid-row: 1; justify-self: end; }
+  body.idea .view .sec.section:nth-child(even) { margin-right: 6%; }
+}

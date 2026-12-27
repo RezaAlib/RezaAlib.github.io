@@ -1,0 +1,17 @@
+/* Idea 19: ribbon tabs. The shaded bands turn pale Blue 10; each heading hangs as a solid Blue 80 tab from
+   the top edge of its section, like a ring-binder divider. */
+body.idea .view .band::before { background: #edf5ff; }
+body.idea .view .sec:not(.hero):not(.page-head) {
+  grid-template-columns: minmax(0, 1fr); padding-top: clamp(3.75rem, 7vw, 5.75rem);
+}
+body.idea .view .sec:not(.hero):not(.page-head) > h2 {
+  position: absolute; top: 0; left: 0; margin: 0; background: var(--primary); color: #fff;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.15; padding: 0.6rem 1.15rem 0.7rem 1.15rem;
+  max-width: calc(100% - 2rem);
+}
+body.idea .view .sec:not(.hero):not(.page-head) > h2::after {
+  content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: 0.9rem; background: var(--primary);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+body.idea .view .sec { position: relative; }
+body.idea .view .sec > .body { max-width: 50rem; }

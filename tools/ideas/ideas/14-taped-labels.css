@@ -1,0 +1,29 @@
+/* Idea 14: taped labels (retro scrapbook). Headings are printed on white paper labels set at slight angles,
+   each held by a strip of translucent Blue 30 tape; two strips hold the round portrait. */
+body.idea .view .sec > h2, body.idea .view .page-head h1 {
+  position: relative; display: inline-block; justify-self: start; align-self: start; background: var(--paper);
+  padding: 0.5rem 0.9rem 0.6rem; transform: rotate(-1.8deg);
+  box-shadow: 0 1px 2px rgba(18, 22, 25, 0.1), 0 6px 14px rgba(18, 22, 25, 0.08);
+}
+body.idea .view .sec:nth-child(even) > h2 { transform: rotate(1.4deg); }
+body.idea .view .sec:not(.band) > h2 { background: #fbfcfd; }
+body.idea .view .sec > h2::before, body.idea .view .page-head h1::before {
+  content: ""; position: absolute; left: 50%; top: -0.7rem; width: 4.75rem; height: 1.35rem; transform: translateX(-50%) rotate(3deg);
+  background: rgba(166, 200, 255, 0.62);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+}
+body.idea .view .page-head h1 { padding: 0.6rem 1.4rem 0.75rem; transform: rotate(-1deg); }
+body.idea .view .page-head h1::before { width: 6rem; height: 1.6rem; }
+.portrait::before, .portrait::after {
+  content: ""; position: absolute; z-index: 3; width: 7rem; height: 1.8rem; background: rgba(166, 200, 255, 0.62);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+}
+@media (min-width: 52.0625rem) {
+  .portrait::before { right: calc(min(100cqw, 100cqh) * 0.66); top: calc(50% - min(100cqw, 100cqh) * 0.42); transform: rotate(-38deg); }
+  .portrait::after { right: calc(min(100cqw, 100cqh) * -0.04); top: calc(50% + min(100cqw, 100cqh) * 0.36); transform: rotate(-38deg); }
+}
+@media (max-width: 52rem) {
+  .portrait { position: relative; }
+  .portrait::before { width: 4rem; height: 1.1rem; left: -0.6rem; top: 1rem; transform: rotate(-38deg); }
+  .portrait::after { display: none; }
+}

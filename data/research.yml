@@ -167,13 +167,21 @@ proceedings:
 
 # Coauthors, for the world map. Country = country of current affiliation (ISO numeric code).
 # Affiliations checked November 2026.
+# Coauthor map: each coauthor is placed at the city of their current affiliation (place: an id below).
+# Circle size grows with the number of coauthors in that city; names show when a visitor points to or taps it.
+places:
+  madrid: {name: Madrid, lon: -3.69, lat: 40.44, home: IE Business School}
+  paris: {name: Paris, lon: 2.25, lat: 48.75, label_side: left}
+  aachen: {name: Aachen, lon: 6.08, lat: 50.78, label_side: right}
+  tampa: {name: Tampa, lon: -82.41, lat: 28.06, label_side: right}
+
 coauthors:
-  - {name: Shirish C. Srivastava, affiliation: HEC Paris, country: "250", country_name: France}
-  - {name: Haris Krijestorac, affiliation: HEC Paris, country: "250", country_name: France}
-  - {name: Olivier Chatain, affiliation: HEC Paris, country: "250", country_name: France}
-  - {name: Anuragini Shirish, affiliation: Institut Mines-Télécom Business School, country: "250", country_name: France}
-  - {name: Sunil Mithas, affiliation: University of South Florida, country: "840", country_name: United States}
-  - {name: Dominik Gutt, affiliation: RWTH Aachen University, country: "276", country_name: Germany}
+  - {name: Shirish C. Srivastava, affiliation: HEC Paris, short: HEC Paris, place: paris}
+  - {name: Haris Krijestorac, affiliation: HEC Paris, short: HEC Paris, place: paris}
+  - {name: Olivier Chatain, affiliation: HEC Paris, short: HEC Paris, place: paris}
+  - {name: Anuragini Shirish, affiliation: Institut Mines-Télécom Business School, short: IMT Business School, place: paris}
+  - {name: Sunil Mithas, affiliation: University of South Florida, short: University of South Florida, place: tampa}
+  - {name: Dominik Gutt, affiliation: RWTH Aachen University, short: RWTH Aachen University, place: aachen}
 
 talks:
   - {date: "June 2026", year: 2026, event: "Symposium on Statistical Challenges in Electronic Commerce Research (SCECR)", place: "Tokyo, Japan"}

@@ -7,6 +7,7 @@
 <section class="section" aria-labelledby="h-ae">
   <h2 id="h-ae">Associate Editor</h2>
   <div class="body">
+    <h3>Conferences</h3>
     <ul class="dated">
       {% for e in t.associate_editor %}
       <li><span class="when">{{ e.conference }}</span><p class="what">{{ e.track }}<small>{{ e.place }}{% if e.award %}. <span class="flag">{{ e.award }} Award</span>{% endif %}</small></p></li>

@@ -1,0 +1,16 @@
+/* Idea 8: topic marquee. White sections; between them a full-width Blue 80 ribbon of topics, courses or
+   conferences scrolls slowly, pauses on hover and stands still when motion is turned off. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec:not(.hero):not(.page-head) { padding-top: clamp(2.75rem, 5.5vw, 4.75rem); padding-bottom: clamp(2.75rem, 5.5vw, 4.75rem); }
+.mq { margin: 0 calc(50% - 50vw); background: var(--primary); color: #fff; overflow: hidden; padding: 1rem 0 1.05rem; }
+.mq:nth-of-type(even) { background: #001d6c; }
+.mq-track { display: flex; width: max-content; }
+.mq-set { display: flex; align-items: center; flex: none; }
+.mq-item { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.2; white-space: nowrap; padding: 0 1.1rem; }
+.mq-dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #78a9ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .mq-track { animation: mq var(--dur, 70s) linear infinite; }
+  .mq.rev .mq-track { animation-direction: reverse; }
+  .mq:hover .mq-track { animation-play-state: paused; }
+}
+@keyframes mq { to { transform: translateX(-50%); } }

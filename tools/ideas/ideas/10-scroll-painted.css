@@ -1,0 +1,15 @@
+/* Idea 10: scroll-painted bands. The grey bands paint in from left to right as they enter the screen and a
+   Blue 60 bar grows under each heading, driven by scroll (animation-timeline: view()). Without support,
+   or with motion turned off, the finished bands show. */
+body.idea .view .sec { view-timeline: --sec block; }
+.section > h2::after, .page-head h1::after { content: ""; display: block; width: 3.5rem; height: 5px; background: var(--accent); margin-top: 0.85rem; }
+.page-head h1::after { margin: 0.9rem auto 0; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body.idea .view .band::before { animation: paint linear both; animation-timeline: --sec; animation-range: entry 0% entry 100%; }
+    .section > h2::after, .page-head h1::after { transform-origin: left; animation: grow linear both; animation-timeline: --sec; animation-range: entry 30% cover 35%; }
+    .page-head h1::after { transform-origin: center; }
+  }
+}
+@keyframes paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }

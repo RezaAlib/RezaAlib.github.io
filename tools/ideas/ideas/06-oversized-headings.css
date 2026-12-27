@@ -1,0 +1,13 @@
+/* Idea 6: oversized headings (type minimalism). No bands; each heading runs at poster size across the page
+   and the content follows underneath, set in from the left. Scale alone marks the sections. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec:not(.hero):not(.page-head) { display: block; padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(1rem, 2vw, 1.5rem); }
+body.idea .view .sec > h2 {
+  font-size: clamp(3rem, 9.5vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; font-weight: 600;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.75rem);
+}
+body.idea .view .sec > .body { margin-left: clamp(0rem, 14vw, 15rem); max-width: 48rem; }
+body.idea .view .page-head { text-align: left; padding-top: clamp(2.5rem, 6vw, 5rem); }
+body.idea .view .page-head h1 { font-size: clamp(4rem, 15vw, 12rem); line-height: 0.85; letter-spacing: -0.05em; }
+body.idea .view .page-head .aside { margin-top: 1.25rem; }
+body.idea .view .sec.section-wide > .body { max-width: none; }

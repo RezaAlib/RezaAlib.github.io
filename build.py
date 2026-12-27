@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -34,50 +35,58 @@ def version_hash():
     return h.hexdigest()[:8]
 
 
+def equal_earth(lon, lat, proj):
+    """Project a point the way d3-geo's geoEqualEarth does, with the settings in data/map.json."""
+    a1, a2, a3, a4 = 1.340264, -0.081106, 0.000893, 0.003796
+    m = math.sqrt(3) / 2
+    lam = math.radians(((lon + proj["rotate"] + 180) % 360) - 180)
+    phi = math.radians(lat)
+    t = math.asin(m * math.sin(phi))
+    t2 = t * t
+    t6 = t2 * t2 * t2
+    x = lam * math.cos(t) / (m * (a1 + 3 * a2 * t2 + t6 * (7 * a3 + 9 * a4 * t2)))
+    y = t * (a1 + a2 * t2 + t6 * (a3 + a4 * t2))
+    k, (tx, ty) = proj["scale"], proj["translate"]
+    return tx + k * x, ty - k * y
+
+
 def coauthor_map(r):
-    """Shade countries by the number of coauthors affiliated there."""
-    world = json.loads((ROOT / "data" / "world.json").read_text(encoding="utf-8"))
+    """Place coauthors at their cities: one circle per city, its area growing with the number of
+    coauthors there, and the names shown when a visitor points to or taps the circle."""
+    m = json.loads((ROOT / "data" / "map.json").read_text(encoding="utf-8"))
+    proj = m["projection"]
+    cx, cy = equal_earth(*m["check"]["lonlat"], proj)
+    assert abs(cx - m["check"]["xy"][0]) < 0.5 and abs(cy - m["check"]["xy"][1]) < 0.5, "map projection mismatch"
+
     projects = [a["authors"] for a in r["journal_articles"]] + [w["authors"] for w in r["in_progress"]]
-    by_country = {}
+    places = r["places"]
+    groups = {}
     for c in r["coauthors"]:
         joint = sum(1 for authors in projects if c["name"] in authors)
-        entry = by_country.setdefault(c["country"], {"name": c["country_name"], "people": []})
-        entry["people"].append({"name": c["name"], "affiliation": c["affiliation"], "joint": joint})
-    for entry in by_country.values():
-        entry["people"].sort(key=lambda x: (-x["joint"], x["name"].split()[-1]))
-        entry["count"] = len(entry["people"])
-        entry["bin"] = 1 if entry["count"] == 1 else (2 if entry["count"] <= 3 else 3)
+        g = groups.setdefault(c["place"], {"id": c["place"], "people": []})
+        g["people"].append({"name": c["name"], "affiliation": c["affiliation"], "short": c["short"], "joint": joint})
 
-    shapes = []
-    for c in world["countries"]:
-        cid = c.get("id")
-        info = by_country.get(cid)
-        shapes.append({"d": c["d"], "id": cid, "name": c["name"], "info": info,
-                       "cx": c["cx"], "cy": c["cy"]})
-    # draw shaded countries last so their outlines sit on top
-    shapes.sort(key=lambda x: x["info"] is not None)
-    countries = sorted(by_country.items(), key=lambda kv: (-kv[1]["count"], kv[1]["name"]))
-
-    # Frame the map on the coauthors' countries, with some margin and a sensible shape.
-    boxes = [c["bounds"] for c in world["countries"] if c.get("id") in by_country]
-    x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
-    x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
-    w, h = x1 - x0, y1 - y0
-    pad = 0.07 * max(w, h)
-    x0, y0, w, h = x0 - pad, y0 - pad, w + 2 * pad, h + 2 * pad
-    ratio = 2.3
-    if w / h > ratio:
-        extra = w / ratio - h
-        y0, h = y0 - extra / 2, h + extra
-    elif w / h < 1.4:
-        extra = h * 1.4 - w
-        x0, w = x0 - extra / 2, w + extra
-    x0, y0 = max(0, x0), max(0, y0)
-    w, h = min(w, world["width"] - x0), min(h, world["height"] - y0)
-    viewbox = f"{x0:.1f} {y0:.1f} {w:.1f} {h:.1f}"
-    return {"width": world["width"], "height": world["height"], "shapes": shapes,
-            "viewbox": viewbox, "hit_r": round(max(w, 100) / 60, 1),
-            "countries": [dict(id=k, **v) for k, v in countries]}
+    out = []
+    for pid, g in groups.items():
+        pl = places[pid]
+        x, y = equal_earth(pl["lon"], pl["lat"], proj)
+        g["people"].sort(key=lambda p: (-p["joint"], p["name"].split()[-1]))
+        n = len(g["people"])
+        insts = []
+        for p in g["people"]:
+            if p["short"] not in insts:
+                insts.append(p["short"])
+        r_dot = 4.5 * math.sqrt(n)   # area, not width, grows with the count
+        side = pl.get("label_side", "right")
+        dx, dy, anchor = {"right": (r_dot + 7, 5, "start"), "left": (-(r_dot + 8), 16, "end"),
+                          "above-left": (-8, -30, "end")}[side]
+        out.append({"id": pid, "name": pl["name"], "x": round(x, 1), "y": round(y, 1), "r": round(r_dot, 1),
+                    "count": n, "institutions": ", ".join(insts), "people": g["people"],
+                    "lx": round(x + dx, 1), "ly": round(y + dy, 1), "anchor": anchor})
+    out.sort(key=lambda p: (-p["count"], p["name"]))
+    home = next(({"name": v["home"], "city": v["name"], "x": round(equal_earth(v["lon"], v["lat"], proj)[0], 1),
+                  "y": round(equal_earth(v["lon"], v["lat"], proj)[1], 1)} for v in places.values() if v.get("home")), None)
+    return {"width": m["width"], "height": m["height"], "land": m["land"], "places": out, "home": home}
 
 
 def person_jsonld(p):

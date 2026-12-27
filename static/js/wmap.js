@@ -1,3 +1,5 @@
+// Coauthor map: show who works in a city when a visitor points to its circle, focuses it with the
+// keyboard, or taps it (a tap pins the card until a second tap, a tap elsewhere or Escape).
 (function () {
   var root = document.querySelector("[data-wmap]");
   if (!root) return;
@@ -11,14 +13,14 @@
 
   function hideAll() {
     root.querySelectorAll(".wmap-tip").forEach(function (t) { t.hidden = true; });
-    root.querySelectorAll(".country.is-active").forEach(function (p) { p.classList.remove("is-active"); });
+    root.querySelectorAll(".hit.is-active").forEach(function (p) { p.classList.remove("is-active"); });
   }
 
   function show(id) {
     hideAll();
     var tip = root.querySelector('.wmap-tip[data-for="' + id + '"]');
     if (!tip || !centres[id]) return;
-    root.querySelectorAll('.country[data-country="' + id + '"]').forEach(function (p) { p.classList.add("is-active"); });
+    root.querySelectorAll('.hit[data-country="' + id + '"]').forEach(function (p) { p.classList.add("is-active"); });
     tip.hidden = false;
     var scale = svg.clientWidth / vb.width;
     var x = (centres[id][0] - vb.x) * scale, y = (centres[id][1] - vb.y) * scale;
@@ -38,16 +40,13 @@
     el.addEventListener("mouseleave", hide);
     el.addEventListener("focus", function () { show(id); });
     el.addEventListener("blur", function () { if (!pinned) hideAll(); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pinned = pinned === id ? null : id; if (pinned) show(id); else hideAll(); }
+    });
     el.addEventListener("click", function (e) {
       e.stopPropagation();
       if (pinned === id) { pinned = null; hideAll(); } else { pinned = id; show(id); }
     });
-  });
-
-  document.querySelectorAll(".wmap-list li").forEach(function (li) {
-    var id = li.dataset.country;
-    li.addEventListener("mouseenter", function () { if (!pinned) show(id); });
-    li.addEventListener("mouseleave", hide);
   });
 
   document.addEventListener("click", function () { if (pinned) { pinned = null; hideAll(); } });

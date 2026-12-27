@@ -1,0 +1,24 @@
+/* Preview only: the bar above the site and the switch between detail styles. Not part of the site. */
+[hidden] { display: none !important; }
+.idea-bar { background: #121619; color: #f2f4f8; font-family: var(--sans); font-size: 0.875rem; line-height: 1.45; }
+.idea-in { max-width: 72rem; margin: 0 auto; padding: 0.9rem var(--gutter); display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0.4rem 2rem; align-items: start; }
+.idea-bar p { margin: 0; }
+.idea-name { font-size: 1rem; }
+.idea-name b { display: block; font-weight: 600; color: #a6c8ff; font-size: 0.8125rem; }
+.idea-desc { color: #dde1e6; max-width: 54rem; }
+.switch { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.switch span { color: #a2a9b0; margin-right: 0.3rem; }
+.switch button { font: inherit; font-size: 0.8125rem; color: #f2f4f8; background: transparent; border: 1px solid #697077; border-radius: 4px; padding: 0.3rem 0.65rem; cursor: pointer; min-height: 2rem; }
+.switch button[aria-pressed="true"] { background: #f2f4f8; color: #121619; border-color: #f2f4f8; }
+.switch button:focus-visible { outline: 2px solid #a6c8ff; outline-offset: 2px; }
+@media (max-width: 52rem) { .idea-in { grid-template-columns: minmax(0, 1fr); } .switch { grid-column: 1; } }
+
+/* B: dark sans */
+body.d-sans .dated .when, body.d-sans .edu .when { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 0.875rem; color: #21272a; padding-top: 0.15rem; }
+body.d-sans .dated .what small, body.d-sans .dated.compact .place, body.d-sans .edu small { font-family: var(--sans); font-style: normal; font-size: 0.875rem; color: #343a3f; }
+/* C: date chips, places in italic */
+body.d-chip .dated .when, body.d-chip .edu .when { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 0.8125rem; line-height: 1.2; color: var(--primary); background: #edf5ff; border-radius: 4px; padding: 0.25rem 0.5rem; justify-self: start; align-self: start; }
+body.d-chip .dated .what small, body.d-chip .dated.compact .place, body.d-chip .edu small { color: #4d5358; }
+/* Before: the current live style */
+body.d-before .dated .when, body.d-before .edu .when { font-family: var(--sans); font-style: normal; font-size: 0.875rem; color: #4d5358; padding-top: 0.15rem; }
+body.d-before .dated .what small, body.d-before .dated.compact .place, body.d-before .edu small { font-family: var(--sans); font-style: normal; font-size: 0.875rem; color: #4d5358; }

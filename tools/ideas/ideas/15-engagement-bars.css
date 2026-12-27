@@ -1,0 +1,8 @@
+/* Idea 15: engagement bars. White page; each section after the first opens with a strip of thin bars like
+   an engagement series over time, in Blue 20 with the most recent run in Blue 40 and one peak in Blue 80. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec:not(.hero):not(.page-head) { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.eb { grid-column: 1 / -1; display: block; width: 100%; height: clamp(44px, 5vw, 64px); margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); }
+.eb rect { fill: #d0e2ff; }
+.eb rect.r { fill: #78a9ff; }
+.eb rect.pk { fill: var(--primary); }

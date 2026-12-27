@@ -1,0 +1,22 @@
+/* Idea 5: hard shadows (neobrutalism). Grey page; sections are white slabs with a 2.5px ink border and a
+   solid Blue 80 shadow offset down and right with zero blur; badges, cards and the portrait get the same. */
+body.idea .view .band::before { content: none; }
+.view { background: var(--wash); }
+.site-header { background: var(--paper); border-bottom: 2.5px solid var(--ink); }
+.view main.wrap { padding-top: 2.5rem; padding-bottom: 3rem; }
+body.idea .view .sec {
+  background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 10px 10px 0 var(--primary);
+  padding: clamp(1.75rem, 3.5vw, 3rem); margin: 0 10px 2.75rem 0;
+}
+body.idea .view .page-head { background: var(--primary); }
+body.idea .view .page-head h1 { color: var(--paper); }
+body.idea .view .page-head .aside { color: #d0e2ff; }
+body.idea .view .page-head { box-shadow: 10px 10px 0 var(--ink); }
+.section > h2 { font-weight: 700; }
+.badge { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 3px; }
+.card { border: 2px solid var(--ink) !important; box-shadow: 6px 6px 0 var(--primary) !important; border-radius: 4px !important; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: transform 0.12s, box-shadow 0.12s; } }
+.card:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--primary) !important; }
+.portrait picture { display: block; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--primary); }
+.wmap svg { border: 2px solid var(--ink); }
+.site-footer { border-top: 2.5px solid var(--ink); }

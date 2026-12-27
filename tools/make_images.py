@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "static" / "fonts"
-NAVY = (8, 50, 121)  # primary, navy #083279
-INK = (0, 0, 0)
-MUTED = (85, 85, 85)
+NAVY = (0, 45, 156)  # primary, IBM Carbon Blue 80 #002d9c
+INK = (18, 22, 25)  # Cool Gray 100 #121619
+MUTED = (77, 83, 88)  # Cool Gray 70 #4d5358
 
 
 def static_ttf(woff2, **axes):

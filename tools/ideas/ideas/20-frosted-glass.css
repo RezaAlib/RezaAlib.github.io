@@ -1,0 +1,23 @@
+/* Idea 20: frosted glass. Large flat circles in Carbon blues sit fixed behind the page (echoing the round
+   portrait); the header and every section are frosted panels that blur them as the page scrolls. */
+body.idea::before {
+  content: ""; position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(circle at 84% 22%, #4589ff 0 15vmax, transparent calc(15vmax + 1px)),
+    radial-gradient(circle at 10% 64%, #a6c8ff 0 23vmax, transparent calc(23vmax + 1px)),
+    radial-gradient(circle at 64% 96%, #0f62fe 0 11vmax, transparent calc(11vmax + 1px)),
+    radial-gradient(circle at 42% 30%, #d0e2ff 0 9vmax, transparent calc(9vmax + 1px)),
+    #f2f4f8;
+}
+body.idea { background: transparent; }
+html { background: #f2f4f8; }
+body.idea .view .band::before { content: none; }
+.site-header { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.7); }
+.view main.wrap { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+body.idea .view .sec {
+  background: rgba(255, 255, 255, 0.66); backdrop-filter: blur(26px) saturate(1.15); -webkit-backdrop-filter: blur(26px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 10px; box-shadow: 0 8px 30px rgba(0, 45, 156, 0.08);
+  padding: clamp(1.75rem, 3.5vw, 3rem); margin-bottom: 1.25rem;
+}
+.site-footer { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.portrait picture { display: block; border-radius: 50%; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55); }

@@ -1,0 +1,21 @@
+/* Idea 18: overlapping sheets. Light grey page; the shaded sections become white sheets, alternately anchored
+   to the left and right screen edges, each pulled up over the section above; the portrait breaks out of the
+   opening sheet. */
+.view { background: var(--wash); }
+.site-header { background: var(--paper); }
+body.idea .view .band { position: relative; z-index: 1; }
+body.idea .view .band::before { background: var(--paper); box-shadow: 0 12px 34px rgba(18, 22, 25, 0.09), 0 1px 3px rgba(18, 22, 25, 0.06); }
+@media (min-width: 52.0625rem) {
+  body.idea .view .band:not(:first-child) { margin-top: -3.5rem; padding-top: calc(clamp(3rem, 6vw, 5.5rem) + 1rem); }
+  body.idea .view .band:not(:first-child)::before { left: calc(50% - 50vw); right: -4rem; }
+  body.idea .view .sec.band:nth-child(4n+3)::before { left: -4rem; right: calc(50% - 50vw); }
+  .v-home .portrait { z-index: 2; }
+  .v-home .portrait picture { transform: translateY(-50%) translateY(26%); box-shadow: 0 18px 40px rgba(18, 22, 25, 0.18); border-radius: 50%; }
+  .v-home .hero { padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+  .v-home main > section:nth-of-type(2) { padding-top: clamp(5rem, 9vw, 8rem); }
+}
+@media (max-width: 52rem) {
+  body.idea .view .band:not(:first-child) { margin-top: -1.75rem; }
+  body.idea .view .band:not(:first-child)::before { right: 1rem; }
+  body.idea .view .sec.band:nth-child(4n+3)::before { left: 1rem; right: calc(50% - 50vw); }
+}

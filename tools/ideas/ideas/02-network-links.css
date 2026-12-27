@@ -1,0 +1,25 @@
+/* Idea 2: network links. A dashed thread with nodes runs down the left of the page and every heading hangs
+   from a small cluster of nodes; the round portrait sits inside a ring of linked nodes. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec { position: relative; }
+body.idea .view .sec:not(.hero):not(.page-head)::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) * -0.5);
+  border-left: 2px dashed #a6c8ff; z-index: -1;
+}
+.section > h2 { position: relative; }
+.node { position: absolute; left: calc(var(--gutter) * -0.5 - 45px); top: -22px; width: 90px; height: 66px; overflow: visible; pointer-events: none; }
+.node line { stroke: #78a9ff; stroke-width: 1.2; }
+.node circle { fill: var(--primary); }
+.node circle.s { fill: #78a9ff; }
+.node circle.hub { fill: var(--paper); stroke: var(--primary); stroke-width: 2.5; }
+.net { position: absolute; pointer-events: none; overflow: visible; }
+.net line { stroke: #4589ff; stroke-width: 0.35; }
+.net circle { fill: var(--primary); }
+.net circle.s { fill: #78a9ff; }
+@media (min-width: 52.0625rem) {
+  .net { top: 50%; right: calc(min(100cqw, 100cqh) * -0.12); width: calc(min(100cqw, 100cqh) * 1.24); aspect-ratio: 1; transform: translateY(-50%); }
+}
+@media (max-width: 52rem) {
+  .portrait { position: relative; }
+  .net { left: -12%; top: -12%; width: 124%; aspect-ratio: 1; }
+}

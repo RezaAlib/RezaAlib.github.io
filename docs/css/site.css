@@ -1,3 +1,9 @@
+/* Hallmark · checked: 2026-12-27 · genre: editorial (inferred) · surface: absolute · copy: verbatim
+ * floor: 1 FAIL, 26a on the map circles, a false positive (a focused circle gets a Blue 80 ring and opens its card) · fixed: 34 (skip link), 75, F3, F24, F26 · structural: printed (44c, 58, 59, 77, 78)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 7b · surface: absolute · the owner chose IBM Carbon's White theme: a pure white page under Cool Gray text, December 2026 */
+/* Audited with Hallmark (github.com/nutlope/hallmark, MIT) and Unslop (github.com/heydamir/unslop, CC BY 4.0, by Damir Sokolovsky).
+   The palette is IBM Carbon (Blue and Cool Gray, Apache 2.0); the words are the owner's. See tools/TOOLBOX.md. */
 @font-face {
   font-family: "Literata";
   font-style: normal;
@@ -48,33 +54,49 @@
 }
 
 :root {
-  /* Palette: white page, pale United Nations blue bands, navy headings, black text.
-     United Nations blue #6491DE is the accent (underlines, rules, map). It is too light for text,
-     so headings use navy #083279, the same OKLCH hue made darker (11.5:1 on white, 10.6:1 on the bands). */
-  --primary: #083279;
-  --accent: #6491de;
-  --ink: #000000;
-  --muted: #555555;
-  --line: #d3e0f5;
-  --wash: #e7f1ff;
+  /* Palette: IBM Carbon's White theme. White page, Blue 80 for the name, headings, titles and section frames,
+     Blue 60 for links and rules, Cool Gray 100 text and Cool Gray 70 secondary text. Every text pair passes 4.5:1. */
+  --primary: #002d9c;   /* Blue 80: 11.3:1 on white */
+  --accent: #0f62fe;    /* Blue 60 */
+  --ink: #121619;       /* Cool Gray 100 */
+  --muted: #4d5358;     /* Cool Gray 70: 7.8:1 on white */
+  --detail: #4d5358;    /* Cool Gray 70: places and affiliations in italic, 7.8:1 on white */
+  --chip: #edf5ff;      /* Blue 10: the tag behind each date, Blue 80 text on it */
+  --line: #dde1e6;      /* Cool Gray 20 */
+  --wash: #f2f4f8;      /* Cool Gray 10 */
   --paper: #ffffff;
-  --arc: clamp(0.9rem, 3vw, 2.75rem); /* depth of the curve at the top and bottom of each band */
+  --on-primary: #ffffff;                      /* text on blue */
+  --underline: rgba(15, 98, 254, 0.7);        /* Blue 60 link underline */
+  --underline-soft: rgba(15, 98, 254, 0.45);  /* underline under blue titles */
+  --tint: rgba(0, 45, 156, 0.08);             /* blue wash behind hovered icons */
+  --select: #d0e2ff;                          /* Blue 20, selected text */
+  --mark: #a6c8ff;                            /* Blue 30, underline under journal names of papers under review */
+  --photo-bg: #5d5f60;                        /* shown while the portrait loads */
+  /* Coauthor map: Cool Gray 20 land, Blue 80 circles */
+  --map-land: #cdd3da;
+  --shadow-tip: 0 4px 14px rgba(0, 0, 0, 0.10);
   --serif: "Literata", Georgia, "Times New Roman", serif;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --measure: 40rem;
+  /* Type scale (design rules, December 2026). Inside a section nothing is larger than the section's label,
+     at any screen width: page title > section label > year > item title > body > details. */
+  --fs-label: clamp(1.5rem, 2.2vw, 1.75rem);  /* section label on the frame: 24 to 28px */
+  --fs-year: 1.375rem;                        /* publication years: 22px */
+  --fs-item: 1.1875rem;                       /* paper, card and course titles: 19px */
   --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  overflow-x: hidden; overflow-x: clip; /* the curved bands run to the screen edges; never scroll sideways */
+  overflow-x: clip; /* the bands run to the screen edges; never scroll sideways */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
@@ -91,21 +113,29 @@ img { max-width: 100%; height: auto; display: block; }
 a {
   color: var(--ink);
   text-decoration-line: underline;
-  text-decoration-color: rgba(100, 145, 222, 0.8);
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px; }
+::selection { background: var(--select); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 1px; }
 
 .skip {
-  position: absolute; left: -9999px; top: 0;
-  background: var(--primary); color: #fff; padding: 0.5rem 0.75rem;
+  position: absolute; left: var(--gutter); top: 0; transform: translateY(-120%);
+  background: var(--primary); color: var(--on-primary); padding: 0.5rem 0.75rem;
   font-family: var(--sans); font-size: 0.9375rem;
 }
-.skip:focus { left: var(--gutter); z-index: 10; }
+.skip:focus { transform: none; z-index: 10; }
 
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Line breaking: headings and titles share their lines evenly, so no one-word last line;
+   paragraphs avoid a lone short word at the end (Hallmark F3, F26). Older browsers ignore both. */
+h1, h2, h3, .card-title { text-wrap: balance; }
+.pub-title { text-wrap: pretty; } /* paper titles run to the end of the line before wrapping, with no one-word last line */
+p, li { text-wrap: pretty; }
+.name { white-space: nowrap; } /* an author's name never breaks across lines */
 
 /* Header */
 .site-header { border-bottom: 1px solid var(--line); }
@@ -128,22 +158,24 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
 
 /* Hero */
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: stretch;
+  --name: clamp(2.2rem, 6vw, 4.6rem);        /* size of the name */
+  --photo: clamp(15.4rem, 28.6vw, 24.2rem);  /* diameter of the portrait circle on wide screens */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
   padding-top: clamp(2.5rem, 7vw, 5.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .hero h1 {
   font-family: var(--serif); font-weight: 500;
-  font-size: clamp(2.48rem, 6.88vw, 5.28rem); line-height: 0.94; letter-spacing: -0.025em;
+  font-size: var(--name); line-height: 0.94; letter-spacing: -0.025em;
   color: var(--primary); margin: 0 0 1.6rem;
 }
 .hero h1 span { display: block; }
 .hero .position {
-  font-family: var(--sans); font-size: 1rem; line-height: 1.5; color: var(--ink); margin: 0 0 1.75rem;
+  font-family: var(--sans); font-size: 0.9375rem; line-height: 1.5; color: var(--ink); margin: 0 0 1.6rem;
 }
 .hero .position span { display: block; color: var(--muted); }
 .hero .statement {
-  font-size: clamp(1.25rem, 2.1vw, 1.45rem); line-height: 1.38; max-width: 36ch; margin: 0 0 1.75rem;
+  font-size: clamp(1.125rem, 1.85vw, 1.3rem); line-height: 1.4; max-width: 40rem; margin: 0 0 1.6rem;
 }
 .hero-links {
   list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem;
@@ -155,57 +187,48 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
   display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
   border-radius: 50%; color: var(--ink); text-decoration: none;
 }
-.icon-link a:hover { background: rgba(8, 50, 121, 0.1); }
+.icon-link a:hover { background: var(--tint); }
 .icon-link svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
 .icon-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.1rem; }
 .icon-row-small .icon-link svg { width: 1.2rem; height: 1.2rem; }
-.portrait { margin: 0; justify-self: end; width: 100%; max-width: 24rem; }
-.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; border-radius: 14px; background: #5d5f60; }
-/* Wide screens: the photo column is as wide as the text column and the photo fills the text block's height, so the two read as matching blocks. */
+.portrait { margin: 0; justify-self: end; width: 100%; max-width: 9.7rem; }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 16%; border-radius: 50%; background: var(--photo-bg); }
+/* Wide screens: the circle sits right after the text, one column gap away, 15.4 to 24.2rem across (24.2rem = 387px;
+   enlarged 10 percent on 27 December 2026). Its centre is level with the middle of the "Assistant Professor" lines:
+   two lines of the name (0.94 line height each) + 1.6rem gap + half of the two 1.5-line position lines (1.4rem),
+   minus the circle's radius. */
 @media (min-width: 52.0625rem) {
-  .portrait { position: relative; justify-self: stretch; max-width: none; min-height: 22rem; }
-  .portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .portrait { justify-self: end; align-self: start; width: var(--photo); max-width: none;
+    margin-top: calc(var(--name) * 1.88 + 3rem - var(--photo) / 2); }
 }
 
 /* Page title for inner pages */
 .page-head {
-  padding-top: clamp(1.75rem, 3.5vw, 2.5rem); padding-bottom: calc(clamp(1.6rem, 3.2vw, 2.25rem) + var(--arc) * 0.5); text-align: center;
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem); padding-bottom: 0.5rem; text-align: center;
 }
 .page-head h1 {
-  font-weight: 500; font-size: clamp(2.5rem, 5.5vw, 3.75rem); line-height: 1; letter-spacing: -0.02em;
+  font-weight: 600; font-size: clamp(2.5rem, 5.5vw, 3.75rem); line-height: 1; letter-spacing: -0.02em;
   color: var(--primary); margin: 0;
 }
 .page-head p { max-width: 38rem; margin: 0 auto; color: var(--ink); text-wrap: balance; }
 .page-head .aside { font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); margin-top: 0.6rem; }
 
-/* Sections: heading column and content column */
+/* Sections: outlined frames (Reza's choice, December 2026). Each section sits in a 2px Blue 80 frame; its heading
+   rides on the frame's top edge as a label; a small Blue 60 square pins the lower right corner. The frames stand
+   one above the other, aligned on both edges, and the content fills each frame's whole inner width. */
 .section {
-  display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem 3rem;
-  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
+  position: relative; border: 2px solid var(--primary);
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.25rem, 3.5vw, 3rem) clamp(1.75rem, 3.5vw, 2.75rem);
+  margin: clamp(2.75rem, 5vw, 4rem) 0;
 }
-/* Alternate full-width bands: the shade runs edge to edge while content stays in the column. */
-/* Every page opens on the pale band (home: the hero; other pages: the centred header), then bands alternate. */
-.home main > section:nth-of-type(odd),
-.inner main > section:nth-of-type(even),
-.page-head { position: relative; isolation: isolate; }
-/* The band itself is drawn behind the section, edge to edge, with gently curved top and bottom edges.
-   The first band on each page sits under the header, so only its bottom edge curves. */
-.home main > section:nth-of-type(odd)::before,
-.inner main > section:nth-of-type(even)::before,
-.page-head::before {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0;
-  left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background: var(--wash); border-radius: 50% / var(--arc);
-}
-.home main > section.hero::before,
-.page-head::before { border-radius: 0 0 50% 50% / 0 0 var(--arc) var(--arc); }
-.home main > section:nth-of-type(odd):not(.hero),
-.inner main > section:nth-of-type(even) { padding-top: calc(clamp(2.25rem, 4.5vw, 3.5rem) + var(--arc) * 0.4); padding-bottom: calc(clamp(2.25rem, 4.5vw, 3.5rem) + var(--arc) * 0.4); }
+.section::after { content: ""; position: absolute; right: -9px; bottom: -9px; width: 16px; height: 16px; background: var(--accent); }
 .section > h2 {
-  font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2;
-  letter-spacing: -0.01em; margin: 0.1rem 0 0; color: var(--primary);
+  position: absolute; top: 0; left: clamp(1rem, 3vw, 2.5rem); transform: translateY(-55%);
+  background: var(--paper); padding: 0 0.7rem; margin: 0; max-width: calc(100% - 3rem);
+  font-family: var(--serif); font-weight: 600; font-size: var(--fs-label); line-height: 1.1;
+  letter-spacing: -0.01em; color: var(--primary);
 }
-.section > .body { max-width: 46rem; }
+.section > .body { max-width: none; }
 .section > .body > :first-child { margin-top: 0; }
 .body > p { margin: 0 0 0.85rem; }
 .body h3 {
@@ -213,24 +236,24 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
   margin: 2.5rem 0 1.25rem;
 }
 .body h3:first-child { margin-top: 0; }
-.more { font-family: var(--sans); font-size: 0.9375rem; margin-top: 0.5rem; }
-.page-note { font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); }
+.more { font-family: var(--sans); font-size: 0.875rem; margin-top: 0.5rem; }
+.page-note { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); }
 
 /* Publications */
-.pub { margin: 0 0 1.7rem; }
-.pub-dated { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 0 1.25rem; }
-.pub-year { font-family: var(--serif); font-size: 2.1rem; line-height: 1; color: var(--primary); padding-top: 0.05rem; }
+.pub { margin: 0 0 2rem; }
+.pub-dated { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0 1rem; }
+.pub-year { font-family: var(--serif); font-size: var(--fs-year); line-height: 1.1; color: var(--primary); padding-top: 0.05rem; }
 .pub:last-child { margin-bottom: 0; }
-.body .pub-title { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.3; font-weight: 600; color: var(--ink); margin: 0 0 0.2rem; }
-.pub-title a { color: var(--primary); text-decoration-color: rgba(100, 145, 222, 0.55); }
-.pub-authors { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
-.me { font-weight: 650; }
-.pub-venue { font-family: var(--sans); font-size: 0.9375rem; line-height: 1.35; color: var(--muted); margin: 0.1rem 0 0; }
-.pub-venue i { font-family: var(--serif); font-size: 1.0625rem; color: var(--ink); }
+.body .pub-title { font-family: var(--serif); font-size: var(--fs-item); line-height: 1.3; font-weight: 600; color: var(--ink); margin: 0 0 0.2rem; }
+.pub-title a { color: var(--primary); text-decoration-color: var(--underline-soft); }
+.pub-authors { margin: 0; font-size: 1rem; line-height: 1.35; }
+.me { font-weight: 600; }
+.pub-venue { font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; color: var(--muted); margin: 0.1rem 0 0; }
+.pub-venue i { font-family: var(--serif); font-size: 1rem; color: var(--ink); }
 .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; }
 .badge {
-  font-family: var(--sans); font-weight: 700; font-size: 0.78rem; line-height: 1;
-  padding: 0.38rem 0.58rem 0.34rem; border-radius: 6px; letter-spacing: 0.01em; white-space: nowrap;
+  font-family: var(--sans); font-weight: 700; font-size: 0.8125rem; line-height: 1;
+  padding: 6px 8px 5px; border-radius: 6px; letter-spacing: 0.01em; white-space: nowrap;
 }
 .pub-media { font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; color: var(--muted); margin: 0.45rem 0 0; }
 
@@ -250,11 +273,11 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
 .card-art { display: block; }
 .card-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-body { padding: 0.9rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-.card-when { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin: 0; }
-.body .card-title { font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; line-height: 1.28; color: var(--ink); margin: 0; }
-.card-title a { color: var(--primary); text-decoration-color: rgba(100, 145, 222, 0.55); }
-.card-sum { font-size: 0.98rem; line-height: 1.45; margin: 0; }
-.card-based { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.35; color: var(--muted); margin: auto 0 0; padding-top: 0.35rem; }
+.card-when { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin: 0; }
+.body .card-title { font-family: var(--serif); font-weight: 600; font-size: var(--fs-item); line-height: 1.3; color: var(--ink); margin: 0; }
+.card-title a { color: var(--primary); text-decoration-color: var(--underline-soft); }
+.card-sum { font-size: 1rem; line-height: 1.45; margin: 0; }
+.card-based { font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; color: var(--muted); margin: auto 0 0; padding-top: 0.35rem; }
 .cards-nav { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
 .cards-nav[hidden] { display: none; }
 .cards-nav button {
@@ -264,14 +287,17 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
 }
 .cards-nav button:hover { border-color: var(--accent); }
 .cards-nav button:disabled { opacity: 0.35; cursor: default; }
+.cards-nav button:active:not(:disabled) { transform: scale(0.96); } /* a small press, no animation */
 .cards-nav svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-.cards-note { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin: 0.6rem 0 0; }
+.cards-note { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin: 0.6rem 0 0; }
 
 /* Work in progress */
 .wp { margin: 0 0 1.5rem; padding-left: 1.1rem; border-left: 2px solid var(--accent); }
 .wp:last-child { margin-bottom: 0; }
-.wp-venue { font-family: var(--sans); font-size: 0.9375rem; line-height: 1.35; margin: 0 0 0.2rem; color: var(--muted); }
+.wp-venue { font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; margin: 0 0 0.2rem; color: var(--muted); }
 .wp-venue strong { color: var(--ink); font-weight: 600; }
+/* journal names of papers under review: a 2px Blue 30 underline, heavier and paler than a link's, so it marks the journal without reading as a link */
+.wp-venue .journal { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .wp-summary { margin: 0 0 0.25rem; line-height: 1.45; }
 .wp-authors { font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; color: var(--muted); margin: 0; }
 .wp-authors .me { color: var(--ink); font-weight: 600; }
@@ -283,53 +309,54 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
   padding: 0.45rem 0; border-top: 1px solid var(--line); line-height: 1.35;
 }
 .dated li:first-child { border-top: 0; padding-top: 0; }
-.dated .when {
-  font-family: var(--sans); font-size: 0.875rem; color: var(--muted);
-  font-variant-numeric: tabular-nums; padding-top: 0.15rem;
+/* Dates sit in small Blue 10 tags with Blue 80 text (Reza's choice, December 2026) */
+.dated .when, .edu .when {
+  justify-self: start; align-self: start; font-family: var(--sans); font-style: normal; font-weight: 600;
+  font-size: 0.8125rem; line-height: 1.2; color: var(--primary); background: var(--chip);
+  border-radius: 4px; padding: 0.25rem 0.5rem; margin-top: 0.1rem; font-variant-numeric: tabular-nums;
 }
 .dated .what { margin: 0; }
-.dated .what small { display: block; font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin-top: 0.05rem; }
+.dated .what small { display: block; font-family: var(--serif); font-style: italic; font-size: 0.9375rem; color: var(--detail); margin-top: 0.05rem; }
 .dated.compact li { padding: 0.22rem 0; border-top: 0; }
-.dated.compact .place { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); }
-.dated .flag { font-family: var(--sans); font-size: 0.8125rem; color: var(--ink); font-weight: 600; }
-
-/* Courses */
-.course { margin: 0 0 1.35rem; }
-.course:last-child { margin-bottom: 0; }
-.course h3 { font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; color: var(--primary); margin: 0 0 0.1rem; }
-.course p { margin: 0; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
-.course .rating { color: var(--ink); }
-.course .note { color: var(--ink); }
+.dated.compact .place { font-family: var(--serif); font-style: italic; font-size: 0.9375rem; color: var(--detail); }
+.dated .flag { font-family: var(--sans); font-style: normal; font-size: 0.875rem; color: var(--ink); font-weight: 600; }
 
 /* Education */
 .edu { list-style: none; margin: 1.5rem 0 0; padding: 0; }
 .edu li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1.5rem; margin: 0 0 0.5rem; line-height: 1.35; }
-.edu .when { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
-.edu small { display: block; font-family: var(--sans); font-size: 0.875rem; color: var(--muted); }
+.edu small { display: block; font-family: var(--serif); font-style: italic; font-size: 0.9375rem; color: var(--detail); }
 
 /* Inline lists */
 .inline-list { list-style: none; margin: 0; padding: 0; }
-.inline-list li { margin: 0 0 0.15rem; line-height: 1.4; }
+.inline-list li { padding: 0.5rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.inline-list li:first-child { border-top: 0; padding-top: 0; }
 
-/* Coauthor world map */
+/* Coauthor map: quiet land, one circle per city whose area grows with the number of coauthors.
+   Names appear in a card when a visitor points to a circle, focuses it, or taps it. */
 .section-wide > .body { max-width: none; }
 .wmap { position: relative; margin: 0.75rem 0 0.5rem; }
-/* Map: blue ocean, white land, coauthor countries in a light-to-dark amber ramp (sequential scheme:
-   lightness carries the count, so the order reads even without colour vision). */
-.wmap svg { display: block; width: 100%; height: auto; background: #cfe0f7; border-radius: 14px; }
-.wmap .country { fill: #ffffff; stroke: #b3c8e8; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.wmap .country.bin-1 { fill: #f6cc94; }
-.wmap .country.bin-2 { fill: #eeb154; }
-.wmap .country.bin-3 { fill: #b37900; }
-.wmap .country[data-country] { cursor: pointer; }
-.wmap .country[data-country]:hover, .wmap .country.is-active { stroke: var(--ink); stroke-width: 1.2; }
-.wmap .country:focus { outline: none; }
-.wmap .country:focus-visible { stroke: var(--primary); stroke-width: 2.5; }
-.wmap .hit { fill: transparent; cursor: pointer; }
+.wmap svg { display: block; width: 100%; height: auto; }
+.wmap .land { fill: var(--map-land); }
+.wmap .dot { fill: var(--primary); stroke: var(--paper); stroke-width: 1.5; }
+.wmap .home-ring { fill: var(--paper); stroke: var(--primary); stroke-width: 2.5; }
+.wmap .home-dot { fill: var(--primary); }
+.wmap text { font-family: var(--sans); fill: var(--ink); }
+.wmap .map-name { font-size: 17px; font-weight: 600; }
+.wmap .map-sub { font-size: 14px; fill: var(--muted); }
+.wmap .hit { fill: transparent; stroke: transparent; stroke-width: 2; cursor: pointer; }
+.wmap .hit:hover, .wmap .hit.is-active { stroke: var(--accent); }
+.wmap .hit:focus { outline: none; }
+.wmap .hit:focus-visible { stroke: var(--primary); stroke-width: 2.5; }
+/* On narrow screens the labels would be too small to read: the circles stay, and a tap shows the card. */
+@media (max-width: 40rem) {
+  .wmap .map-label, .wmap .home text { display: none; }
+  /* the card opens under the map, at full width, so it never covers the map or runs off the screen */
+  .wmap .wmap-tip { position: static; width: auto; max-width: none; margin-top: 0.75rem; box-shadow: none; }
+}
 .wmap-tip {
   position: absolute; z-index: 2; width: 19rem; max-width: calc(100% - 1rem);
   background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); padding: 0.75rem 0.9rem;
+  box-shadow: var(--shadow-tip); padding: 0.75rem 0.9rem;
   font-family: var(--sans); font-size: 0.875rem; line-height: 1.35; pointer-events: none;
 }
 .wmap-tip .tip-head { font-family: var(--serif); font-weight: 600; font-size: 1.0625rem; color: var(--primary); margin: 0 0 0.4rem; }
@@ -355,15 +382,14 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
 /* Small screens */
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; align-items: start; }
-  .portrait { order: -1; justify-self: start; max-width: 11rem; }
-  .section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .portrait { order: -1; justify-self: start; max-width: 9.7rem; }
   .cards { grid-auto-columns: 82%; }
 }
 @media (max-width: 34rem) {
   body { font-size: 1.0625rem; }
   .dated li, .edu li { grid-template-columns: 1fr; gap: 0.1rem; }
   .pub-dated { grid-template-columns: 1fr; }
-  .pub-year { font-size: 1.35rem; margin-bottom: 0.25rem; }
+  .pub-year { font-size: 1.25rem; margin-bottom: 0.25rem; }
   .site-nav ul { gap: 0.25rem 1.1rem; }
 }
 
@@ -375,5 +401,7 @@ a:hover { text-decoration-color: var(--primary); text-decoration-thickness: 2px;
   .site-header nav, .skip, .wmap { display: none; }
   body { font-size: 11pt; }
   a { color: inherit; text-decoration: none; }
-  .section { break-inside: avoid; border-top: 0; }
+  .section { break-inside: avoid; border: 0; padding: 0; margin: 1.5rem 0; }
+  .section::after { display: none; }
+  .section > h2 { position: static; transform: none; padding: 0; margin: 0 0 0.75rem; }
 }

@@ -1,0 +1,30 @@
+/* Shared by every idea preview: the idea bar, the circular portrait and the hidden views.
+   Idea stylesheets override the site with selectors that start body.idea .view, which outrank
+   the site's band rules. idea-base.js tags sections: .sec on every section, .band on the shaded ones. */
+
+[hidden] { display: none !important; }
+
+/* The dark bar above the site says which idea this is; it is not part of the design. */
+.idea-bar { background: #121619; color: #f2f4f8; font-family: var(--sans); font-size: 0.875rem; line-height: 1.45; }
+.idea-in { max-width: 72rem; margin: 0 auto; padding: 0.9rem var(--gutter); display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0.15rem 2rem; }
+.idea-bar p { margin: 0; }
+.idea-name { grid-row: span 2; font-size: 1rem; }
+.idea-name b { display: block; font-weight: 600; color: #a6c8ff; font-size: 0.8125rem; }
+.idea-desc { color: #f2f4f8; max-width: 52rem; }
+.idea-src { color: #a2a9b0; font-size: 0.8125rem; }
+@media (max-width: 52rem) {
+  .idea-in { grid-template-columns: minmax(0, 1fr); }
+  .idea-name { grid-row: auto; }
+}
+
+/* Circular portrait, at the size the photo has now. Wide screens: the largest circle that fits
+   the photo's box, set against its right edge. Narrow screens: the same 11rem width, now round. */
+.portrait img { border-radius: 50%; object-position: 50% 16%; }
+@media (min-width: 52.0625rem) {
+  .portrait { container-type: size; }
+  .portrait picture { position: absolute; top: 50%; right: 0; width: min(100cqw, 100cqh); aspect-ratio: 1; transform: translateY(-50%); }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+@media (max-width: 52rem) {
+  .portrait img { aspect-ratio: 1; }
+}

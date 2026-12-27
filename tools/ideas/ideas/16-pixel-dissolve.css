@@ -1,0 +1,7 @@
+/* Idea 16: pixel dissolve. The shaded bands break into rows of 14px squares at their edges, scattering
+   into the white with a few Blue 20 squares mixed in. */
+.px { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; height: 56px; display: block; pointer-events: none; }
+.px.b { top: 100%; }
+.px.t { bottom: 100%; transform: scaleY(-1); }
+.px rect { fill: var(--wash); }
+.px rect.c { fill: #d0e2ff; }

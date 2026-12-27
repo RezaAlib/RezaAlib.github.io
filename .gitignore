@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# design preview builds (made by tools/ideas/make.py and preview.py)
+tools/ideas/out/
+tools/ideas/shots/

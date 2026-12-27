@@ -1,0 +1,11 @@
+/* Idea 13: folded corners. Each shaded band has its top right corner folded down: the band is cut on the
+   diagonal and a darker flap with a soft shadow lies over the cut. */
+:root { --fold: clamp(52px, 6.5vw, 96px); }
+body.idea .view .band::before {
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+body.idea .view .band::after {
+  content: ""; position: absolute; z-index: -1; top: 0; right: calc(50% - 50vw); width: var(--fold); height: var(--fold);
+  background: linear-gradient(to left bottom, transparent 50%, #c1c7cd 50%, #dde1e6 72%, #e9ecf0);
+  filter: drop-shadow(-4px 4px 5px rgba(18, 22, 25, 0.12));
+}

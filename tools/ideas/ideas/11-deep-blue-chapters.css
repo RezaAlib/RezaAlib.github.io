@@ -1,0 +1,15 @@
+/* Idea 11: deep blue chapters. The shaded sections, the opening included, turn Carbon Blue 90 with white
+   type. Colours are swapped through the site's own variables, so everything inside follows. */
+body.idea .view .band {
+  --ink: #ffffff; --muted: #c1c7cd; --primary: #a6c8ff; --accent: #78a9ff; --line: rgba(255, 255, 255, 0.18);
+  --underline: rgba(166, 200, 255, 0.85); --underline-soft: rgba(166, 200, 255, 0.6); --tint: rgba(255, 255, 255, 0.14);
+  --paper: #001d6c; --wash: #001d6c; --select: #0043ce;
+  color: var(--ink);
+}
+body.idea .view .band::before { background: #001d6c; }
+body.idea .view .band .hero h1, body.idea .view .hero.band h1 { color: #ffffff; }
+body.idea .view .band .icon-link a { background: #ffffff; width: 2.4rem; height: 2.4rem; margin: 0.15rem; }
+body.idea .view .band .icon-link a:hover { background: #d0e2ff; }
+body.idea .view .band .wp { border-left-color: #78a9ff; }
+body.idea .view .sec:not(.hero):not(.page-head) { padding-top: clamp(3.25rem, 6.5vw, 6rem); padding-bottom: clamp(3.25rem, 6.5vw, 6rem); }
+.site-header { border-bottom: 0; }

@@ -1,0 +1,11 @@
+/* Idea 9: stacking sheets. Every section is an opaque full-width sheet that sticks to the top of the screen
+   once read, while the next sheet slides over it with a soft shadow on its top edge. */
+body.idea .view .sec { position: sticky; isolation: isolate; }
+body.idea .view .sec::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background: var(--paper); box-shadow: 0 -14px 28px -6px rgba(18, 22, 25, 0.16);
+}
+body.idea .view .sec.band::before { background: var(--wash); }
+body.idea .view .sec:first-child::before { box-shadow: none; }
+body.idea .view .sec:not(.hero):not(.page-head) { padding-top: clamp(3rem, 6vw, 5rem); }
+.site-footer { position: relative; z-index: 50; background: var(--paper); }

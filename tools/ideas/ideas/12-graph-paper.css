@@ -1,0 +1,12 @@
+/* Idea 12: graph paper. The shaded sections carry a fine Cool Gray 20 grid every 24px with a faint Blue 60
+   major line every 120px; white sections stay plain. */
+body.idea .view .band::before {
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(rgba(15, 98, 254, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 98, 254, 0.16) 1px, transparent 1px),
+    linear-gradient(#dde1e6 1px, transparent 1px),
+    linear-gradient(90deg, #dde1e6 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center -1px;
+}

@@ -1,0 +1,24 @@
+/* Idea 3: bento blocks. Light grey page; every section is a white tile with soft corners and slight depth;
+   short sections share a row. Tiles that share a row stack their heading above the content. */
+body.idea .view .band::before { content: none; }
+.view { background: var(--wash); }
+.site-header { background: var(--paper); }
+.view main.wrap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+body.idea .view .sec { grid-column: span 6; background: var(--paper); border-radius: 12px; padding: clamp(1.5rem, 3vw, 2.75rem); box-shadow: 0 1px 2px rgba(18, 22, 25, 0.06), 0 6px 18px rgba(18, 22, 25, 0.04); }
+.section { gap: 1rem 2.5rem; }
+body.idea .view .hero { padding: clamp(1.75rem, 4vw, 3.5rem); }
+.page-head { padding: 2rem 1rem; }
+/* tiles that share a row */
+@media (min-width: 60rem) {
+  .v-home main > section:nth-of-type(2), .v-home main > section:nth-of-type(3),
+  .v-home main > section:nth-of-type(5), .v-home main > section:nth-of-type(6),
+  .v-research main > section:nth-of-type(1), .v-research main > section:nth-of-type(2),
+  .v-research main > section:nth-of-type(4), .v-research main > section:nth-of-type(5),
+  .v-teaching main > section:nth-of-type(1), .v-teaching main > section:nth-of-type(2),
+  .v-service main > section { grid-column: span 3 !important; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .v-home main > section:nth-of-type(7) { grid-column: span 6; }
+  .v-research main > section:nth-of-type(2) { grid-row: span 2; }
+}
+.section > h2 { font-size: 1.5rem; }
+.wmap svg { border-radius: 8px; }
+.card { box-shadow: none; }

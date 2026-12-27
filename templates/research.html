@@ -27,33 +27,42 @@
 <section class="section section-wide" aria-labelledby="h-collab">
   <h2 id="h-collab">Coauthors</h2>
   <div class="body">
-    <p class="page-note">Countries are shaded by the number of coauthors affiliated there. Point to a shaded country to see who they are.</p>
+    <p class="page-note">Larger circles mean more coauthors. Point to a circle, or tap it, to see who works there.</p>
     <div class="wmap" data-wmap>
-      <svg viewBox="{{ wmap.viewbox }}" aria-labelledby="wmap-title" role="group">
-        <title id="wmap-title">Map of coauthors by country</title>
-        {% for c in wmap.shapes %}
-        {% if c.info %}
-        <path class="country bin-{{ c.info.bin }}" d="{{ c.d }}" data-country="{{ c.id }}" tabindex="0" aria-label="{{ c.info.name }}: {% for person in c.info.people %}{{ person.name }}{% if not loop.last %}, {% endif %}{% endfor %}"/>
-        {% else %}
-        <path class="country" d="{{ c.d }}" aria-hidden="true"/>
+      <svg viewBox="0 0 {{ wmap.width }} {{ wmap.height }}" role="group" aria-labelledby="wmap-title">
+        <title id="wmap-title">Map of coauthors' cities</title>
+        <path class="land" d="{{ wmap.land }}" aria-hidden="true"/>
+        {% if wmap.home %}
+        <g class="home" aria-hidden="true">
+          <circle cx="{{ wmap.home.x }}" cy="{{ wmap.home.y }}" r="6" class="home-ring"/>
+          <circle cx="{{ wmap.home.x }}" cy="{{ wmap.home.y }}" r="2" class="home-dot"/>
+          <text x="{{ wmap.home.x - 10 }}" y="{{ wmap.home.y + 21 }}" text-anchor="end" class="map-sub">{{ wmap.home.name }}, {{ wmap.home.city }}</text>
+        </g>
         {% endif %}
+        {% for p in wmap.places %}
+        <circle class="dot" cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" aria-hidden="true"/>
+        <g class="map-label" aria-hidden="true">
+          <text x="{{ p.lx }}" y="{{ p.ly }}" text-anchor="{{ p.anchor }}" class="map-name">{{ p.name }}</text>
+          <text x="{{ p.lx }}" y="{{ p.ly + 18 }}" text-anchor="{{ p.anchor }}" class="map-sub">{{ p.institutions }}, {{ p.count }} coauthor{{ 's' if p.count > 1 }}</text>
+        </g>
         {% endfor %}
-        {% for c in wmap.shapes if c.info %}
-        <circle class="hit" cx="{{ c.cx }}" cy="{{ c.cy }}" r="{{ wmap.hit_r }}" data-country="{{ c.id }}" aria-hidden="true"/>
+        {% for p in wmap.places %}
+        <circle class="hit" cx="{{ p.x }}" cy="{{ p.y }}" r="16" data-country="{{ p.id }}" tabindex="0" role="button"
+                aria-label="{{ p.name }}: {% for person in p.people %}{{ person.name }}, {{ person.affiliation }}{% if not loop.last %}; {% endif %}{% endfor %}"/>
         {% endfor %}
       </svg>
-      {% for k in wmap.countries %}
-      <div class="wmap-tip" data-for="{{ k.id }}" hidden>
-        <p class="tip-head">{{ k.name }}</p>
+      {% for p in wmap.places %}
+      <div class="wmap-tip" data-for="{{ p.id }}" hidden>
+        <p class="tip-head">{{ p.name }}<span>{{ p.count }} coauthor{{ 's' if p.count > 1 }}</span></p>
         <ul>
-          {% for person in k.people %}<li><strong>{{ person.name }}</strong><span>{{ person.affiliation }}</span></li>{% endfor %}
+          {% for person in p.people %}<li><strong>{{ person.name }}</strong><span>{{ person.affiliation }}</span></li>{% endfor %}
         </ul>
       </div>
       {% endfor %}
     </div>
     <ul class="sr-only">
-      {% for k in wmap.countries %}
-      <li>{{ k.name }}: {% for person in k.people %}{{ person.name }}, {{ person.affiliation }}{% if not loop.last %}; {% endif %}{% endfor %}</li>
+      {% for p in wmap.places %}
+      <li>{{ p.name }}: {% for person in p.people %}{{ person.name }}, {{ person.affiliation }}{% if not loop.last %}; {% endif %}{% endfor %}</li>
       {% endfor %}
     </ul>
   </div>

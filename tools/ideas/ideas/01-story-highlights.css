@@ -1,0 +1,27 @@
+/* Idea 1: story highlights. White page; each section opens with a ringed circle (Carbon Blue 40 to 80),
+   the portrait wears the ring of an unseen story, and a row of highlights under the name jumps to each section. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec:not(.hero) { padding-top: clamp(2.5rem, 5vw, 4.5rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+:root { --ring: conic-gradient(from 200deg, #a6c8ff, #4589ff, #0f62fe, #002d9c, #0f62fe, #78a9ff, #a6c8ff); }
+
+.hl { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--ring); padding: 3px; }
+.hl-in { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--wash); border: 3px solid var(--paper); }
+.hl svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.section > h2 .hl { margin: 0 0 0.9rem; }
+.page-head h1 .hl { margin: 0 auto 1rem; width: 5.25rem; height: 5.25rem; }
+.page-head h1 .hl svg { width: 1.9rem; height: 1.9rem; }
+
+/* highlights row in the hero */
+.hl-row { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.9rem 0.7rem; }
+.hl-row a { display: grid; justify-items: center; gap: 0.4rem; width: 4rem; text-decoration: none; font-family: var(--sans); font-size: 0.75rem; line-height: 1.2; text-align: center; color: var(--ink); }
+.hl-row .hl { width: 3.4rem; height: 3.4rem; }
+.hl-row .hl svg { width: 1.3rem; height: 1.3rem; }
+.hl-row a:hover .hl { transform: scale(1.06); }
+.hl-row a:hover { color: var(--primary); }
+@media (prefers-reduced-motion: no-preference) { .hl-row .hl { transition: transform 0.2s; } }
+
+/* the portrait's story ring */
+.portrait picture { display: block; border-radius: 50%; background: var(--ring); }
+.portrait img { border: 6px solid var(--paper); }
+@media (min-width: 52.0625rem) { .portrait img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); } }
+@media (max-width: 52rem) { .portrait picture { padding: 4px; } .portrait img { border-width: 4px; } }

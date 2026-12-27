@@ -1,0 +1,22 @@
+/* Idea 4: outlined frames. Each section sits inside a 2px Blue 80 frame with its heading riding on the top
+   edge as a label; a small blue square pins the lower right corner; frames step left and right. */
+body.idea .view .band::before { content: none; }
+body.idea .view .sec:not(.hero):not(.page-head) {
+  display: block; position: relative; border: 2px solid var(--primary);
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.25rem, 3.5vw, 3rem) clamp(1.75rem, 3.5vw, 2.75rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0;
+}
+body.idea .view .sec:not(.hero):not(.page-head)::after {
+  content: ""; position: absolute; right: -9px; bottom: -9px; width: 16px; height: 16px; background: var(--accent);
+}
+body.idea .view .sec > h2 {
+  position: absolute; top: 0; left: clamp(1rem, 3vw, 2.5rem); transform: translateY(-55%);
+  background: var(--paper); padding: 0 0.7rem; margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.1;
+  max-width: calc(100% - 3rem);
+}
+body.idea .view .sec > .body { max-width: 50rem; }
+@media (min-width: 60rem) {
+  .view main > section.sec:nth-of-type(even):not(.hero) { margin-right: 7%; }
+  .view main > section.sec:nth-of-type(odd):not(.hero) { margin-left: 7%; }
+}
+.page-head { padding-bottom: 0.5rem; }

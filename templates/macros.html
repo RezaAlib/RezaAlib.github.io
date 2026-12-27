@@ -1,7 +1,7 @@
 {% macro authors(list) -%}
 {%- for a in list -%}
 {%- if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif -%}
-{%- if a == me %}<span class="me">{{ a }}</span>{% else %}{{ a }}{% endif -%}
+{%- if a == me %}<span class="me name">{{ a }}</span>{% else %}<span class="name">{{ a }}</span>{% endif -%}
 {%- endfor -%}
 {%- endmacro %}
 
@@ -30,7 +30,7 @@
 
 {% macro work(w) -%}
 <article class="wp" id="{{ w.id }}">
-  <p class="wp-venue">{% if w.venue %}<strong>{{ w.venue }}</strong>, {{ w.status|lower }}{% else %}<strong>Working paper</strong>, {{ w.status|lower }}{% endif %}</p>
+  <p class="wp-venue">{% if w.venue %}<strong class="journal">{{ w.venue }}</strong>, {{ w.status|lower }}{% else %}<strong>Working paper</strong>, {{ w.status|lower }}{% endif %}</p>
   <p class="wp-summary">{{ w.summary }}</p>
   <p class="wp-authors">{{ authors(w.authors) }}</p>
 </article>
