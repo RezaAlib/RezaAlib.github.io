@@ -22,11 +22,10 @@ title = 'Website preview: outlined frames'
 search = ('A preview of an academic personal website with four pages (home, research, teaching, service) in which each '
           'section sits inside a thin blue outlined frame with its heading on the top edge. Round portrait, IBM Carbon '
           'blue and cool grey palette, a world map of coauthors. Dates sit in small blue tags.')
-desc = ('Outlined frames stacked one above the other, text filling each frame, dates in small blue tags, smaller paper titles '
-        'and years, journal names underlined under review, map widened to Iran, Conferences under Associate Editor, '
-        'separated list items, a smaller circle and opening. Nothing here is live yet.')
+desc = ('New wording in your academic voice for the opening statement, a shorter Research section in four paragraphs (three streams, then methods), Papers in Progress (Research page) and Background; '
+        'organization names removed from Background; 2023 AOM proceedings title matched to its DOI record. Nothing here is live yet.')
 bar = ('<aside class="idea-bar" aria-label="About this preview"><div class="idea-in">'
-       '<p class="idea-name"><b>Preview before publishing</b> Outlined frames</p>'
+       '<p class="idea-name"><b>Preview before publishing</b> Text in your academic voice</p>'
        f'<p class="idea-desc">{html.escape(desc)}</p>'
        '</div></aside>')
 doc = f"""<!DOCTYPE html>

@@ -31,50 +31,60 @@ profiles:
 
 # One or two sentences under your name.
 statement: >-
-  I study how the characteristics of user-generated content, from the
-  emotional dynamism of a post to the creative qualities of an image or
-  video, shape engagement on social media platforms, and how platform
-  strategies foster content creation and consumption.
+  I study how the characteristics of user-generated content, particularly the
+  emotions that posts and videos express and the way these emotions change,
+  shape user engagement on social media platforms. I also examine how the
+  features that platforms introduce, such as stories and direct monetization,
+  influence the creation and consumption of content.
 
 # Home page, "Research" paragraphs.
 research_summary:
   - >-
-    My research examines user behavior on digital platforms, user-generated
-    content (UGC) and the economics of social media platforms. One line of
-    work asks how the characteristics of content shape engagement. I treat
-    the emotion in content as dynamic rather than fixed. It can diverge
-    between the image and the text of a single post, shift across an
-    influencer’s posts over time, and rise and fall within the few seconds of
-    a short video.
+    My research examines user behavior on digital platforms, with a focus on
+    user-generated content (UGC) and the economics of social media platforms.
+    The first stream of this work treats the emotion that content expresses as
+    a dynamic property, that is, a property that can diverge between the image
+    and the text of a post, vary across an influencer’s posts and rise and
+    fall within a short-form video, and examines how these dynamics shape user
+    engagement.
   - >-
-    A second line examines the strategies platforms use to stimulate content
-    creation and consumption in online communities, such as introducing a
-    stories feature or NFTs as a direct monetization mechanism for creators.
-    More recent projects study how visual generative AI affects the valuation
-    of human creative work, and how institutions respond when AI systems fail.
-    The findings speak to practical decisions that platforms and creators
-    face, such as when to introduce a new feature and how to structure the
-    emotional flow of a video.
+    The second stream examines the features that platforms introduce to
+    stimulate content creation and consumption, such as stories and direct
+    monetization, and asks whether these features also benefit the creators
+    who use them.
   - >-
-    Methodologically, I combine econometrics and causal inference on
-    large-scale observational data, much of it built from unstructured video,
-    image and text, with experimental designs and computationally intensive
-    theory development.
+    The third stream, developed in my more recent projects, examines how
+    visual generative AI influences the valuation of human creative work and
+    how institutions respond when AI systems fail. Together, these streams
+    speak to practical decisions that platforms and creators face, such as
+    when to introduce a new feature and how to design emotional content.
+  - >-
+    Methodologically, I apply econometrics and causal inference to large-scale
+    observational data. I build much of these data from unstructured video,
+    image and text. I also employ experimental designs to isolate the
+    mechanisms that my theorizing proposes. In addition, I engage in
+    computationally intensive theory building, which develops theory from
+    patterns in large-scale data.
 
 # Home page, "Background".
 background:
   - >-
     I joined IE Business School in September 2022 after completing my PhD in
-    Information Systems and Operations Management at HEC Paris.
+    Information Systems and Operations Management at HEC Paris, where I began
+    the research on user-generated content and engagement on social media
+    platforms that I continue today.
   - >-
-    Before academia, I spent several years building information systems in
-    Tehran. As a business analyst and information systems specialist at
-    Kheili Sabz Publishing Group (2015–2017), I worked on databases, ETL
-    packages, data warehouses and business intelligence dashboards, and
-    designed the back end of a nationwide online exam system. I also worked
-    as a consultant on enterprise architecture projects for Iran’s
-    Information Technology Organization (2016) and Maskan Bank (2013–2014).
-  - I speak Farsi (native), English (fluent) and French (B2).
+    Before academia, I spent several years designing and building information
+    systems in Tehran. As a business analyst and information systems
+    specialist at a publishing group (2015–2017), I developed databases, ETL
+    packages, data warehouses and business intelligence dashboards, and I
+    designed and developed the back end of a nationwide online exam system. I
+    also worked as a consultant on enterprise architecture projects in the
+    public sector, where I contributed to the development of a national
+    e-government enterprise architecture (2016), and in the banking sector
+    (2013–2014).
+  - >-
+    I speak Farsi (native), English (fluent) and French (B2).
 
 education:
   - degree: PhD, Information Systems and Operations Management

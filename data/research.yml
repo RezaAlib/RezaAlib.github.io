@@ -70,10 +70,13 @@ in_progress:
     venue: MIS Quarterly
     short: Emotional variability in video ads
     summary: >-
-      Video ads rarely hold a single emotional tone. This paper theorizes
-      emotional variability, the extent to which the emotions a video ad
-      expresses change over its course, and examines how it relates to
-      viewership and user engagement.
+      Brands increasingly rely on video ads on social media platforms to
+      attract and retain the attention of users, and the emotions that such
+      ads express seldom remain constant over their duration. This paper
+      theorizes emotional variability, the extent to which the emotions that a
+      video ad expresses change over its course, and examines how emotional
+      variability relates to the viewership of video ads and to user
+      engagement with them.
   - id: isr-arcs
     authors: [Reza Alibakhshi, Haris Krijestorac, Shirish C. Srivastava]
     stage: review
@@ -81,10 +84,12 @@ in_progress:
     venue: Information Systems Research
     short: Emotional arcs in short-form video
     summary: >-
-      Short-form videos follow emotional arcs that rise and fall within
-      seconds. This paper examines how the shape of a video’s emotional arc
-      relates to engagement at successive stages, from capturing attention to
-      prompting action.
+      Short-form video platforms compete for the limited attention of users,
+      and the emotions that a short-form video expresses can rise and fall
+      within a few seconds, forming an emotional arc. This paper examines how
+      the shape of a video’s emotional arc relates to engagement at successive
+      stages, from capturing the attention of viewers to prompting their
+      action.
   - id: jais-nft
     authors: [Reza Alibakhshi, Shirish C. Srivastava, Olivier Chatain]
     stage: review
@@ -93,9 +98,11 @@ in_progress:
     short: NFTs as creator monetization
     summary: >-
       Free social media platforms increasingly offer creators direct ways to
-      earn money from their content. Using the introduction of non-fungible
-      tokens (NFTs) as a direct monetization mechanism, this paper examines
-      how monetization changes content creation on the platform.
+      earn money from their content, which may alter the content that creators
+      produce. Using the introduction of non-fungible tokens (NFTs) as a
+      direct monetization mechanism on a social media platform, this paper
+      examines how direct monetization changes content creation on the
+      platform.
   - id: misq-ai-failures
     authors: [Anuragini Shirish, Reza Alibakhshi, Shirish C. Srivastava]
     stage: review
@@ -103,10 +110,10 @@ in_progress:
     venue: MIS Quarterly, special issue on ethics, regulation and policy
     short: Institutional responses to AI hallucinations
     summary: >-
-      AI hallucinations, outputs that are fluent and confident yet false,
-      have begun to surface in legal practice. This paper examines how
-      institutions respond to such failures and what those responses imply
-      for governing AI-mediated work.
+      AI hallucinations, that is, outputs that are fluent and confident yet
+      false, have begun to surface in legal practice. This paper examines how
+      institutions respond to such AI-mediated failures and what these
+      responses imply for the governance of AI-mediated work.
   - id: jmis-temporal
     authors: [Reza Alibakhshi, Shirish C. Srivastava]
     stage: review
@@ -114,10 +121,13 @@ in_progress:
     venue: Journal of Management Information Systems
     short: Emotional variation across influencer posts
     summary: >-
-      Followers experience an influencer’s posts as a sequence over time.
-      This paper examines how temporal variation in the emotions expressed
-      across those posts relates to follower engagement in
-      influencer-centered communities.
+      Followers experience an influencer’s posts as a sequence over time, and
+      the happiness that an influencer expresses can vary from one post to the
+      next. Drawing on research on emotion dynamics, this paper examines how
+      variation in influencers’ happiness expression across posts relates to
+      follower engagement in parasocial communities, that is, communities
+      built on the one-sided relationships that followers form with
+      influencers.
   - id: wp-nft-creativity
     authors: [Haris Krijestorac, Reza Alibakhshi, Shirish C. Srivastava]
     stage: working
@@ -125,8 +135,11 @@ in_progress:
     venue: ""
     short: Creativity and delayed rewards in the NFT market
     summary: >-
-      Using data from the NFT art market, this project examines whether the
-      market rewards creativity immediately or only after a delay.
+      Creative work has often been recognized only after a delay, as the case
+      of van Gogh suggests, and markets for digital art may either reproduce
+      or shorten this delay. Using data from the market for NFT art, this
+      project examines whether the market rewards creativity immediately or
+      only after a delay.
   - id: wp-genai-value
     authors: [Reza Alibakhshi, Dominik Gutt]
     stage: working
@@ -134,13 +147,15 @@ in_progress:
     venue: ""
     short: Generative AI and the value of human creative work
     summary: >-
-      This project studies how visual generative AI affects the valuation of
-      human creative work.
+      Visual generative AI can produce in seconds images that once required
+      the skill and effort of human creators, which may alter how audiences
+      and markets value human creative work. This project examines how visual
+      generative AI influences the valuation of human creative work.
 
 proceedings:
   - authors: [Reza Alibakhshi, Shirish C. Srivastava, Sunil Mithas]
     year: 2023
-    title: "User Engagement with Social Media Videos: Theorizing the Role of Variability in Continuous Emotional Expressions"
+    title: "Does ‘Emotional Variability’ in Social Media Video Ads Foster User Engagement?"
     venue: Academy of Management Proceedings
     note: Best Paper Proceedings, CTO Division
     url: https://journals.aom.org/doi/abs/10.5465/AMPROC.2023.160bp
